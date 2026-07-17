@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { pageTitle: 'Admin — Vault' }) %>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <%- include('partials/nav', { page: page }) %>
+
+  <main class="page">
+    <div class="page__header fade-in">
+      <h1>Admin dashboard</h1>
+      <p>Aggregate stats only — no message content is ever shown here.</p>
+    </div>
+
+    <div class="form-shell glass fade-in delay-1" id="admin-login-shell">
+      <form id="admin-login-form" novalidate>
+        <div class="field">
+          <label for="adminPassword">Admin password</label>
+          <input type="password" id="adminPassword" placeholder="Enter admin password" required />
+        </div>
+        <div id="admin-error" class="alert alert--error hidden"></div>
+        <button type="submit" class="btn btn--primary btn--lg btn--block" id="admin-login-btn">
+          <span class="btn-label">View Stats</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </form>
+    </div>
+
+    <div class="hidden" id="admin-dashboard">
+      <div class="stats-grid">
+        <div class="stat-card glass">
+          <span class="stat-card__value" id="stat-total">0</span>
+          <span class="stat-card__label">Total capsules</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-card__value" id="stat-locked">0</span>
+          <span class="stat-card__label">Still locked</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-card__value" id="stat-unlocked">0</span>
+          <span class="stat-card__label">Unlocked</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-card__value" id="stat-opened">0</span>
+          <span class="stat-card__label">Actually opened</span>
+        </div>
+        <div class="stat-card glass">
+          <span class="stat-card__value" id="stat-attachments">0</span>
+          <span class="stat-card__label">With attachments</span>
+        </div>
+      </div>
+
+      <div class="form-shell glass" style="text-align:left; margin-top: 28px;">
+        <h2 style="margin-bottom: 18px;">Upcoming unlocks</h2>
+        <div id="upcoming-list" class="upcoming-list"></div>
+      </div>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { pageTitle: 'Vault — Digital Time Capsule' }) %>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <%- include('partials/nav', { page: page }) %>
+
+  <main>
+    <section class="hero">
+      <div class="hero__badge fade-in">
+        <span class="dot"></span> No sign-up. No login. Just time.
+      </div>
+      <h1 class="hero__title fade-in delay-1">
+        Send a message<br />
+        <span class="text-gradient">to the future.</span>
+      </h1>
+      <p class="hero__subtitle fade-in delay-2">
+        Vault seals your words behind a date and a password. Write it once,
+        lock it, and it stays sealed until the moment you chose — retrievable
+        by nothing but a Capsule ID.
+      </p>
+      <div class="hero__actions fade-in delay-3">
+        <a href="/create" class="btn btn--primary btn--lg">Create a Capsule</a>
+        <a href="/open" class="btn btn--ghost btn--lg">Unlock a Capsule</a>
+      </div>
+
+      <div class="hero__visual fade-in delay-4">
+        <div class="capsule-card glass">
+          <form id="checker-form" class="checker-form">
+            <input type="text" id="checker-id" placeholder="Paste a Capsule ID to check status" autocomplete="off" />
+            <button type="submit" class="btn btn--primary btn--sm" id="checker-btn">Check</button>
+          </form>
+          <div id="checker-result" class="hidden">
+            <div class="capsule-card__row">
+              <span class="capsule-card__label">Capsule</span>
+              <span class="capsule-card__value" id="checker-title">—</span>
+            </div>
+            <div class="capsule-card__row">
+              <span class="capsule-card__label">Status</span>
+              <span class="badge" id="checker-badge">—</span>
+            </div>
+            <div class="capsule-card__row">
+              <span class="capsule-card__label" id="checker-date-label">Unlocks on</span>
+              <span class="capsule-card__value" id="checker-date">—</span>
+            </div>
+            <a href="/open" id="checker-open-link" class="btn btn--ghost btn--sm checker-open-link">Go unlock it →</a>
+          </div>
+          <div id="checker-empty" class="checker-empty">
+            <span class="capsule-card__label">No capsule checked yet</span>
+            <p>Paste any Capsule ID above to see if it's locked or ready — no password needed.</p>
+          </div>
+          <div id="checker-error" class="alert alert--error hidden"></div>
+          <div class="capsule-card__glow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="features__inner">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-subtitle">Three steps. No account required.</p>
+
+        <div class="features__grid">
+          <div class="feature-card glass">
+            <div class="feature-card__icon">✍️</div>
+            <h3>Write your message</h3>
+            <p>Compose a note to your future self, a friend, or anyone — set a title and pick the exact moment it should unlock.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-card__icon">🔐</div>
+            <h3>Lock it with a password</h3>
+            <p>Your password is hashed with bcrypt and never stored in plain text. You'll get a unique Capsule ID to share or save.</p>
+          </div>
+          <div class="feature-card glass">
+            <div class="feature-card__icon">⏰</div>
+            <h3>Wait for the date</h3>
+            <p>The capsule stays sealed until its unlock date arrives. Enter the Capsule ID and password afterward to reveal it.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="cta-band__inner glass">
+        <h2>Got something worth waiting for?</h2>
+        <p>Create your first capsule in under a minute.</p>
+        <a href="/create" class="btn btn--primary btn--lg">Start Now →</a>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+  <script src="/js/home-checker.js"></script>
+</body>
+</html>

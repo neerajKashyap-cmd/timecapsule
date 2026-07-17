@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Capsule Countdown — Vault</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/css/style.css" />
+<style>
+  body { background: transparent; }
+  .bg-glow { display: none; }
+  .embed-wrap { display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; }
+  .embed-card { width: 100%; max-width: 340px; padding: 24px; text-align: center; }
+  .embed-card h2 { font-size: 1.05rem; margin-bottom: 4px; }
+  .embed-card .embed-id { color: var(--text-dimmer); font-size: 0.78rem; margin-bottom: 18px; }
+</style>
+</head>
+<body>
+  <div class="embed-wrap">
+    <div class="embed-card glass" id="embed-card">
+      <h2 id="embed-title">Loading…</h2>
+      <div class="embed-id"><%= capsuleId %></div>
+      <div id="embed-badge-row" class="capsule-card__row" style="border:none; justify-content:center;">
+        <span class="badge" id="embed-badge">—</span>
+      </div>
+      <div class="countdown" id="embed-countdown" style="margin-top: 14px;">
+        <div class="countdown__unit"><span id="e-days">0</span><small>days</small></div>
+        <div class="countdown__unit"><span id="e-hours">0</span><small>hrs</small></div>
+        <div class="countdown__unit"><span id="e-mins">0</span><small>min</small></div>
+        <div class="countdown__unit"><span id="e-secs">0</span><small>sec</small></div>
+      </div>
+      <div id="embed-error" class="alert alert--error hidden" style="margin-top:14px;"></div>
+    </div>
+  </div>
+
+  <script>
+    const CAPSULE_ID = "<%= capsuleId %>";
+  </script>
+  <script src="/js/embed.js"></script>
+</body>
+</html>

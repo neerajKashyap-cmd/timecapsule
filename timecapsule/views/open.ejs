@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<%- include('partials/head', { pageTitle: 'Unlock a Capsule — Vault' }) %>
+</head>
+<body>
+  <div class="bg-glow"></div>
+  <%- include('partials/nav', { page: page }) %>
+
+  <main class="page">
+    <div class="page__header fade-in">
+      <h1 id="page-heading">Unlock a capsule</h1>
+      <p id="page-sub">Enter the Capsule ID and password you set when it was created.</p>
+    </div>
+
+    <div class="form-shell glass fade-in delay-1" id="open-shell">
+      <div class="mode-toggle" id="mode-toggle">
+        <button type="button" class="mode-toggle__btn is-active" data-mode="unlock">Unlock</button>
+        <button type="button" class="mode-toggle__btn" data-mode="delete">Delete instead</button>
+      </div>
+
+      <form id="open-form" novalidate>
+        <div class="field">
+          <label for="capsuleId">Capsule ID</label>
+          <input type="text" id="capsuleId" name="capsuleId" placeholder="TC-7K9X2M4QRT" autocomplete="off" value="<%= prefillId %>" required />
+        </div>
+        <div class="field">
+          <label for="openPassword">Password</label>
+          <input type="password" id="openPassword" name="password" placeholder="Enter your password" required />
+        </div>
+
+        <p class="form-note hidden" id="delete-warning">⚠️ This permanently deletes the capsule and its attachment. This cannot be undone.</p>
+
+        <div id="open-error" class="alert alert--error hidden"></div>
+
+        <button type="submit" class="btn btn--primary btn--lg btn--block" id="open-btn">
+          <span class="btn-label">Unlock Capsule</span>
+          <span class="btn-spinner hidden"></span>
+        </button>
+      </form>
+    </div>
+
+    <!-- Locked state (unlock date not yet reached) -->
+    <div class="form-shell glass hidden" id="locked-shell">
+      <div class="lock-icon">🔒</div>
+      <h2 id="locked-title">This capsule is still sealed</h2>
+      <p class="success-sub">"<span id="locked-name"></span>" unlocks on <span id="locked-date"></span></p>
+      <div class="countdown" id="countdown">
+        <div class="countdown__unit"><span id="cd-days">0</span><small>days</small></div>
+        <div class="countdown__unit"><span id="cd-hours">0</span><small>hrs</small></div>
+        <div class="countdown__unit"><span id="cd-mins">0</span><small>min</small></div>
+        <div class="countdown__unit"><span id="cd-secs">0</span><small>sec</small></div>
+      </div>
+      <button class="btn btn--ghost" id="locked-back-btn">Try Another ID</button>
+    </div>
+
+    <!-- Revealed message state -->
+    <div class="form-shell glass hidden" id="revealed-shell">
+      <div class="reveal-icon">📬</div>
+      <h2 id="revealed-title">Untitled Capsule</h2>
+      <p class="revealed-meta">
+        From <span id="revealed-sender">Anonymous</span> · sealed on <span id="revealed-created"></span>
+      </p>
+
+      <div class="revealed-attachment hidden" id="revealed-attachment"></div>
+
+      <div class="revealed-message" id="revealed-message"></div>
+
+      <div class="revealed-entries" id="revealed-entries"></div>
+
+      <div class="success-actions">
+        <button class="btn btn--ghost" id="reply-btn" type="button">Reply with your own capsule</button>
+        <a href="/create" class="btn btn--primary">Create Your Own Capsule</a>
+      </div>
+    </div>
+
+    <!-- Delete confirmation / result state -->
+    <div class="form-shell glass hidden" id="deleted-shell">
+      <div class="success-icon">🗑️</div>
+      <h2>Capsule deleted</h2>
+      <p class="success-sub">This capsule and any attachment have been permanently removed.</p>
+      <div class="success-actions">
+        <a href="/create" class="btn btn--primary">Create a New Capsule</a>
+      </div>
+    </div>
+  </main>
+
+  <%- include('partials/footer') %>
+  <script src="/js/main.js"></script>
+  <script src="/js/open.js"></script>
+</body>
+</html>
